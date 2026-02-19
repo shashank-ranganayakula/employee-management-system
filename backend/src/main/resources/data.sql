@@ -1,12 +1,11 @@
--- Insert default admin user
-INSERT INTO users (username, password, role) VALUES ('admin', '{noop}admin', 'ROLE_ADMIN');
+IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'admin')
+INSERT INTO users (username, password, role)
+VALUES ('admin', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a', 'ROLE_ADMIN');
 
--- Insert sample departments
-INSERT INTO departments (name, description) VALUES ('Engineering', 'Software development and technical operations');
-INSERT INTO departments (name, description) VALUES ('Human Resources', 'Employee management and recruitment');
-INSERT INTO departments (name, description) VALUES ('Sales', 'Sales and business development');
+IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'hr')
+INSERT INTO users (username, password, role)
+VALUES ('hr', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 'ROLE_HR');
 
--- Insert sample employees
-INSERT INTO employees (name, email, department_id) VALUES ('John Doe', 'john.doe@example.com', 1);
-INSERT INTO employees (name, email, department_id) VALUES ('Jane Smith', 'jane.smith@example.com', 2);
-INSERT INTO employees (name, email, department_id) VALUES ('Bob Johnson', 'bob.johnson@example.com', 3);
+IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'user')
+INSERT INTO users (username, password, role)
+VALUES ('user', '$2a$10$GRLdNijSQMUvl/au9ofL.eDwmoohzzS7.rmNSJZ.0FxO/BTk76klW', 'ROLE_USER');
